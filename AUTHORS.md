@@ -31,3 +31,4 @@ The rules for this file:
 
 **2026**
 - Estefania Barreto-Ojeda \<@ojeda-e\>
+- Pardhav Maradani \<@PardhavMaradani\>

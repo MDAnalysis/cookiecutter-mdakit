@@ -71,6 +71,7 @@ The rules for this file:
 - Documentation (PR #25, #30)
 - Removed LGTM badge from README (PR #52)
 - Transferred URLs out of README (PR #80)
+- Switched to micromamba for CI (Issue #140, PR#165)
 
 
 ### Deprecated
