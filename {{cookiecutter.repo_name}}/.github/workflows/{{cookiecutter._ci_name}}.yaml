@@ -52,22 +52,19 @@ jobs:
       run: |
         python -m pip install -U pytest pytest-xdist pytest-cov codecov
 {% else %}
-    # More info on options: https://github.com/conda-incubator/setup-miniconda
-    - name: Install conda dependencies
-      uses: conda-incubator/setup-miniconda@v4
+    # More info on options: https://github.com/mamba-org/setup-micromamba
+    - name: Setup micromamba
+      uses: mamba-org/setup-micromamba@v3
       with:
-        python-version: {{ '${{ matrix.python-version }}' }}
         environment-file: devtools/conda-envs/test_env.yaml
-        add-pip-as-python-dependency: true
-{% if cookiecutter.__dependency_source == 'conda-forge' %}
-        miniforge-version: "latest"
-        use-mamba: true
-        channels: conda-forge
-{% endif %}
-        activate-environment: {{cookiecutter.repo_name}}-test
-        auto-update-conda: true
-        auto-activate-base: false
-        show-channel-urls: true
+        environment-name: {{cookiecutter.repo_name}}-test
+        create-args: >-
+          python={{ '${{ matrix.python-version }}' }}
+          pip
+        cache-environment: true
+        condarc: |
+          channels:
+            - conda-forge
 {% endif %}
 
     - name: Install MDAnalysis version
@@ -75,7 +72,7 @@ jobs:
       with:
         version: {{ "${{ matrix.mdanalysis-version }}" }}
         install-tests: false
-        installer: {% if cookiecutter.__dependency_source == 'conda-forge' %} mamba {% else %} pip {% endif %}
+        installer: {% if cookiecutter.__dependency_source == 'conda-forge' %} micromamba {% else %} pip {% endif %}
         shell: bash {% if cookiecutter.__dependency_source != 'pip' %} -l {0} {% endif %}
       
     - name: Install package
@@ -89,8 +86,8 @@ jobs:
         which pip
         pip list
 {% if cookiecutter.__dependency_source != 'pip' %}
-        conda info
-        conda list
+        micromamba info
+        micromamba list
 {% endif %}
 
     - name: Run tests
